@@ -66,7 +66,9 @@ pub fn all_endpoints(services: &[GenService]) -> Vec<EndpointSchema> {
 /// Collects shared components for a set of services.
 pub fn collect_components(services: &[GenService], registry: &TypeRegistry) -> Result<SchemaComponents> {
     let endpoints = all_endpoints(services);
-    SchemaComponents::collect(&endpoints, registry).wrap_err("collecting shared schema components")
+    SchemaComponents::collect(&endpoints, registry)
+        .map_err(|err| eyre::eyre!("{err}"))
+        .wrap_err("collecting shared schema components")
 }
 
 /// `components.schemas` for either document: the collected definitions plus the

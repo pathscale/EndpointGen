@@ -815,4 +815,21 @@ mod tests {
         assert!(violations[1].contains("error code 'Blank' (419)"), "{violations:?}");
         assert!(violations[0].contains("error_codes.ron"));
     }
+
+    #[test]
+    fn check_compatibility_accepts_endpoint_libs_4_4_and_rejects_other_majors() {
+        let make_cfg = |libs: &str| VersionConfig {
+            binary: BinaryVersion {
+                version: get_crate_version().to_string(),
+            },
+            libs: LibsVersion {
+                version: libs.to_string(),
+            },
+        };
+
+        assert!(check_compatibility(make_cfg("4.4.0")).is_ok());
+        assert!(check_compatibility(make_cfg("4.5.0")).is_ok());
+        assert!(check_compatibility(make_cfg("3.4.0")).is_err());
+        assert!(check_compatibility(make_cfg("5.0.0")).is_err());
+    }
 }

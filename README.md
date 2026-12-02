@@ -330,7 +330,7 @@ honey_id-types 2.0.
 
 What is enforced, at generation time:
 
-- `endpoint-gen` is built against a specific `endpoint-libs` requirement (currently `^2.1`)
+- `endpoint-gen` is built against a specific `endpoint-libs` requirement (currently `^4.4`)
   and compares it against `[libs] version` in your `config/version.toml`.
 - Your `config/version.toml` declares a requirement on the binary via `[binary] version`.
 

@@ -352,13 +352,17 @@ pub fn gen_mcp_tools_json(data: &Data) -> eyre::Result<()> {
                     "code": schema.code,
                     "description": schema.description,
                     "frontendFacing": endpoint.frontend_facing,
-                    "inputSchema": schema.to_mcp_input_schema(&registry).with_context(|| {
-                        format!("endpoint {} ({})", schema.name, schema.code)
-                    })?,
+                    "inputSchema": schema
+                        .to_mcp_input_schema(&registry)
+                        .map_err(|err| eyre::eyre!("{err}"))
+                        .with_context(|| {
+                            format!("endpoint {} ({})", schema.name, schema.code)
+                        })?,
                 });
                 if !schema.returns.is_empty() {
                     tool["outputSchema"] = schema
                         .to_mcp_output_schema(&registry)
+                        .map_err(|err| eyre::eyre!("{err}"))
                         .with_context(|| format!("endpoint {} ({})", schema.name, schema.code))?;
                 }
                 if schema.stream_response.is_some() {

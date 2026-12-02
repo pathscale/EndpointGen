@@ -282,10 +282,15 @@ fn endpoint_messages(
     if let Some(errors) = error_code_list(schema, error_codes) {
         request.insert("x-error-codes".into(), errors);
     }
-    request.insert("payload".into(), components.request_schema(schema, registry)?);
+    request.insert(
+        "payload".into(),
+        components
+            .request_schema(schema, registry)
+            .map_err(|err| eyre::eyre!("{err}"))?,
+    );
 
     let mut request = Value::Object(request);
-    apply_meta(&mut request, &schema.meta, &format!("endpoint {}", schema.name))?;
+    apply_meta(&mut request, &schema.meta, &format!("endpoint {}", schema.name)).map_err(|err| eyre::eyre!("{err}"))?;
 
     let mut response = serde_json::Map::new();
     response.insert("name".into(), json!(format!("{}Response", schema.name)));
@@ -300,7 +305,12 @@ fn endpoint_messages(
             json!("Streaming: the server may send multiple response frames for one request."),
         );
     }
-    response.insert("payload".into(), components.response_schema(schema, registry)?);
+    response.insert(
+        "payload".into(),
+        components
+            .response_schema(schema, registry)
+            .map_err(|err| eyre::eyre!("{err}"))?,
+    );
 
     Ok((request, Value::Object(response)))
 }

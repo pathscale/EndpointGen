@@ -195,7 +195,9 @@ fn build_operation(
     );
 
     if !schema.parameters.is_empty() {
-        let request = components.request_schema(schema, registry)?;
+        let request = components
+            .request_schema(schema, registry)
+            .map_err(|err| eyre::eyre!("{err}"))?;
         operation.insert(
             "requestBody".into(),
             json!({
@@ -211,7 +213,8 @@ fn build_operation(
     );
 
     let mut operation = Value::Object(operation);
-    apply_meta(&mut operation, &schema.meta, &format!("endpoint {}", schema.name))?;
+    apply_meta(&mut operation, &schema.meta, &format!("endpoint {}", schema.name))
+        .map_err(|err| eyre::eyre!("{err}"))?;
     Ok(operation)
 }
 
@@ -226,7 +229,9 @@ fn build_responses(
     registry: &TypeRegistry,
     error_codes: &[ErrorCodeSchema],
 ) -> Result<Value> {
-    let response_schema = components.response_schema(schema, registry)?;
+    let response_schema = components
+        .response_schema(schema, registry)
+        .map_err(|err| eyre::eyre!("{err}"))?;
 
     let mut error_response = json!({
         "description": "Error envelope. The wire protocol has no status codes; \

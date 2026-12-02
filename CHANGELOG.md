@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.17.0] - 2026-12-02
+
+### Changed
+
+- Support `endpoint-libs` 4 (`^4.4`): update the crate dependency, adapt schema/document error conversion to `endpoint-libs` 4's `no_std` error report, and accept 4.x (`^4.4`) projects in `version.toml` `[libs]`
+
 ## [1.16.0] - 2026-11-16
 
 ### Features
